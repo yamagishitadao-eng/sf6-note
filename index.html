@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>スト6対策ノート</title>
-<meta name="description" content="ストリートファイター6の確反検索と対策メモ。全32キャラ対応。">
+<meta name="description" content="ストリートファイター6の場面別対策とメモ。全32キャラ対応。">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#43157a">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
@@ -24,15 +24,15 @@ header label{font-size:13px;display:block;margin-top:10px;color:#e3d2f7}
 header option{color:#1d1029;background:#fff;font:16px sans-serif}
 .pins{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .pins button{background:#5c2a99;border:0;color:#fff;padding:6px 14px}.pins button[aria-pressed=true]{background:var(--hot);color:#1d1029}
-#ctl{width:auto;background:#5c2a99;border:0;color:#fff;font-size:16px}
+#ctl{background:#5c2a99;border-radius:8px;padding:8px 14px;font-size:15px}
 </style>
-<header><div class="w"><div class="t"><h1>スト6対策ノート</h1><select id="ctl" aria-label="自分の操作タイプ"><option value="m">JP モダン</option><option value="c">JP クラシック</option></select></div>
+<header><div class="w"><div class="t"><h1>スト6対策ノート</h1><b id="ctl">JP モダン</b></div>
 <label for="opp">相手</label><select id="opp"></select><div class="pins" id="pins"></div>
 
 </div></header>
 <style>
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .w{display:grid;grid-template-columns:repeat(4,1fr)}
+nav .w{display:grid;grid-template-columns:repeat(2,1fr)}
 nav button{border:0;border-radius:0;background:none;color:var(--mut);min-height:52px;border-bottom:4px solid transparent}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--num)}
 #tools{display:grid;grid-template-columns:1fr auto;gap:8px;padding-top:14px}
@@ -49,7 +49,7 @@ h2{font-size:17px;margin:16px 0 8px}.warn{color:var(--bad);font-size:14px;margin
 .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pri{background:var(--head);color:#fff;border:0}
 .fix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 </style>
-<nav><div class="w" role="tablist"><button role="tab" data-t="t">対策</button><button role="tab" data-t="p">確反</button><button role="tab" data-t="a">全技</button><button role="tab" data-t="n">メモ</button></div></nav>
+<nav><div class="w" role="tablist"><button role="tab" data-t="t">対策</button><button role="tab" data-t="n">メモ</button></div></nav>
 <main class="w"><style>
 #tips .chips{padding:14px 0 4px}
 .tip{border-bottom:1px solid var(--line);padding:16px 0}
@@ -61,7 +61,10 @@ h2{font-size:17px;margin:16px 0 8px}.warn{color:var(--bad);font-size:14px;margin
 .pt{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
 .pt b{font-size:18px;line-height:1.35}.pt .do{justify-content:flex-end;max-width:46vw}.pt .do kbd{font-size:17px;text-align:center;word-break:auto-phrase;text-wrap:balance}
 #tips h2{font-size:21px;margin:20px 0 4px}#tips h2 small{font:400 13px "Zen Kaku Gothic New",sans-serif}
-#more{width:100%;margin-top:24px}.vd a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
+#more{width:100%;margin-top:24px}
+#pt details{border:1px solid var(--line);border-radius:10px;margin-top:14px;padding:0 14px}#pt summary{font-weight:700;font-size:18px;min-height:52px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}#pt summary::-webkit-details-marker{display:none}#pt summary::after{content:"開く";font-size:14px;color:var(--num)}#pt details[open] summary::after{content:"閉じる"}
+#pt h3{font-size:16px;margin:16px 0 0;color:var(--num)}#pt details .pt{padding:12px 0}#pt details .pt b{font-size:16px}#pt details .do kbd{font-size:15px;padding:8px 11px}
+.tr{border-top:1px solid var(--line);padding:14px 0}.tr h4{font-size:18px;margin:0 0 8px}.tr ol{margin:0 0 10px;padding-inline-start:1.5em}.tr li{padding:3px 0}.tr p{margin:6px 0}.gl{background:var(--soft);border-radius:8px;padding:8px 12px}.vd a{display:flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
 </style><section id="tips"><div id="pt"></div><button id="more" aria-expanded="false">くわしい対策を開く</button><div id="dt" hidden><div class="chips" id="gs"></div><div id="tl"></div></div></section><div id="tools"><input id="q" type="search" placeholder="技名・コマンドで探す" aria-label="技を探す"><select id="kind" aria-label="技の種類"><option value="">すべて</option><option value="normal">通常・特殊技</option><option value="special">必殺技</option><option value="super">SA</option></select></div>
 <div id="info"><small id="cnt">フレームデータを読み込み中…</small></div><div id="list"></div>
 <style>
@@ -72,15 +75,15 @@ footer{background:var(--soft);margin-top:36px;padding:22px 0 40px;font-size:14px
 </style>
 <section id="notes" hidden><form id="form"><div id="link"></div><textarea id="txt" aria-label="対策メモ" placeholder="例:弱竜巻をガードしたら↓+強"></textarea><div class="chips" id="tags"></div><button class="pri" id="save">メモを保存</button><small id="msg" role="status"></small></form><div id="nl"></div><h2>バックアップ</h2><small>メモはこの端末のブラウザの中だけにあります。機種変更の前や、ときどき書き出してください。</small><div class="act"><button id="exp">書き出す</button><button id="impb">読み込む</button><input id="imp" type="file" accept=".json,application/json" hidden></div><small id="bm" role="status"></small></section>
 </main>
-<footer><div class="w"><p>上の一言対策は、YouTubeの<a href="https://www.youtube.com/watch?v=AddR-lPIcdY">全32キャラぷちキャラ対策</a>(2026年12月20日)を中心に、JP向けに短く書き直したものです。足りない分は<a href="https://takukakugamer.com/sf6-kyarataisakusiyouyo/">かくぶろ</a>、<a href="https://acqua-souken.com/book/matchup/">あくあ総研</a>、<a href="https://note.com/ratagenki/n/n2005c867543f">平田ラタさんのnote</a>を参考にしました。</p><p>確反は「ガード時の不利フレーム ≧ 自分の技の発生」で計算しています。間合いやノックバックは計算に入らないので、先端ガードで届くかはトレモで確認してください。</p><p>フレーム値は2026年10月22日時点の<a href="https://github.com/D4RKONION/FAT">FAT</a>のデータです。12月17日の調整は、確認できた4技だけ反映しています。違う値を見つけたら、技を開いて「数値を直す」で上書きできます。</p></div></footer>
+<footer><div class="w"><p>上の一言対策は、YouTubeの<a href="https://www.youtube.com/watch?v=AddR-lPIcdY">全32キャラぷちキャラ対策</a>(2026年12月20日)を中心に、JP向けに短く書き直したものです。豪鬼の「もっと対策」は<a href="https://www.youtube.com/watch?v=BVcgLpB9Fg4">別の豪鬼対策動画</a>の文字起こしが元です。トレモ設定は、その対策を練習できるように組んだもので、動画の設定そのものではありません。足りない分は<a href="https://takukakugamer.com/sf6-kyarataisakusiyouyo/">かくぶろ</a>、<a href="https://acqua-souken.com/book/matchup/">あくあ総研</a>、<a href="https://note.com/ratagenki/n/n2005c867543f">平田ラタさんのnote</a>を参考にしました。</p></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T=['確反','起き攻め','立ち回り','対空','その他'];
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const S=Object.assign({opp:'豪鬼',me:'JP',ctl:'m',tab:'t',g:'',tag:'確反',link:null,edit:null,open:null,txt:'',pins:['豪鬼','アルジュン']},ls.get('sf6set'));
-S.me='JP';
-let TP=null,PT=null,more=false,okT=new Set(ls.get('sf6ok')||[]),M=[],C=[],notes=new Map(),fixes=new Map(),fixing=false,del=null;
+S.me='JP';S.ctl='m';
+let TP=null,PT=null,more=false,op=new Set(),okT=new Set(ls.get('sf6ok')||[]),M=[],C=[],notes=new Map(),fixes=new Map(),fixing=false,del=null;
 const keep=()=>ls.set('sf6set',{opp:S.opp,me:S.me,ctl:S.ctl,pins:S.pins});
 const sg=v=>typeof v==='number'&&v>0?'+'+v:v??'—';
 const lead=v=>{const m=/^\s*([+-]?\d+)/.exec(v??'');return m?+m[1]:null};
@@ -106,6 +109,7 @@ function rows(){
  if(S.tab==='p')R=R.filter(m=>pun(m,A).length).sort((a,b)=>b.bn-a.bn);
  return[R,A]}
 function draw(){
+ if(S.tab!=='t'&&S.tab!=='n')S.tab='t';
  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===S.tab));
  $('pins').innerHTML=S.pins.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===S.opp}">${esc(c)}</button>`).join('')+(S.pins.includes(S.opp)?`<button data-pin="0">固定を外す</button>`:`<button data-pin="1">${esc(S.opp)}を固定</button>`);
  const n=S.tab==='n',t=S.tab==='t';$('notes').hidden=!n;$('tips').hidden=!t;$('list').hidden=$('tools').hidden=$('info').hidden=n||t;
@@ -115,10 +119,10 @@ function draw(){
  const[R,A]=rows();
  $('cnt').textContent=S.tab==='p'?`${S.me}で確反が取れる技 ${R.length}個。不利が小さい順`:`${R.length}技。右の数字はガード時の差`;
  $('list').innerHTML=R.map(m=>row(m,A)).join('')||'<p>当てはまる技がありません。</p>'}
-const CM=[['前ジャンプで飛んできた',['↓+強','↓強P']],['インパクトを打たれた',['インパクト','インパクト']],['起き上がりに飛びを重ねられた',['ガード→↓+弱','ガード→↓弱P']]];
+const CM=[['前ジャンプで飛んできた',['↓+強','↓強P']],['インパクトを打たれた',['インパクト','インパクト']],['起き上がりに飛びを重ねられた',['ガード ▸ ↓+弱','ガード→↓弱P']]];
 function drawT(){
  const p=PT?.[S.opp],one=(w,d,o)=>`<div class="pt"><b>${esc(w)}${o?' <span class="tag">以前の情報</span>':''}</b><div class="do"><kbd>${esc(d[S.ctl==='m'?0:1])}</kbd></div></div>`;
- $('pt').innerHTML=p?`<h2>${esc(S.opp)}はこの${p.p.length}つ <small>${esc(p.t)}の情報</small></h2>${p.p.map(x=>one(x.w,x.do,x.o)).join('')}<h2>誰が相手でも</h2>${CM.map(x=>one(...x)).join('')}<h2>動画で見る</h2><div class="vd">${[...p.v,[p.s?S.opp+'の部分から見る(2026年12月20日)':'全32キャラぷち対策(2026年12月20日)','AddR-lPIcdY'+(p.s?'&t='+p.s+'s':'')]].map(([n,i])=>`<a href="https://www.youtube.com/watch?v=${esc(i)}">${esc(n)}</a>`).join('')}</div>`:'<p>対策を読み込み中…</p>';
+ $('pt').innerHTML=p?`<h2>${esc(S.opp)}はこの${p.p.length}つ <small>${esc(p.t)}の情報</small></h2>${p.p.map(x=>one(x.w,x.do,x.o)).join('')}${p.m?`<details data-k="m" ${op.has('m')?'open':''}><summary>もっと対策</summary>${p.m.map(([g,q])=>`<h3>${esc(g)}</h3>${q.map(x=>one(x.w,x.do,x.o)).join('')}`).join('')}</details>`:''}${p.tr?`<details data-k="t" ${op.has('t')?'open':''}><summary>トレモ設定</summary><p>相手を${esc(S.opp)}の<b>モダン操作</b>にします。「レコード設定」で下の動きを番号ごとに記録し、「再生の繰り返し」をONにします。「▸」は次の操作、「→」は方向キーの右です(相手が左向きなら逆)。</p>${p.tr.map(x=>`<div class="tr"><h4>${esc(x.n)}</h4><small>${esc(S.opp)}に記録する動き</small><ol>${x.r.map(([n,k])=>`<li>${esc(n)}<br><b>${esc(k)}</b></li>`).join('')}</ol><small>JPの返し方</small>${x.y?`<p>${esc(x.y)}</p>`:''}${x.d.map(([w,d])=>one(w,[d])).join('')}<p class="gl">${esc(x.g)}</p></div>`).join('')}</details>`:''}<h2>誰が相手でも</h2>${CM.map(x=>one(...x)).join('')}<h2>動画で見る</h2><div class="vd">${[...p.v,[p.s?S.opp+'の部分から見る(2026年12月20日)':'全32キャラぷち対策(2026年12月20日)','AddR-lPIcdY'+(p.s?'&t='+p.s+'s':'')]].map(([n,i])=>`<a href="https://www.youtube.com/watch?v=${esc(i)}">${esc(n)}</a>`).join('')}</div>`:'<p>対策を読み込み中…</p>';
  $('dt').hidden=!more;$('more').textContent=more?'くわしい対策を閉じる':'くわしい対策を開く';$('more').setAttribute('aria-expanded',more);
  if(!TP){$('tl').innerHTML='<p>対策を読み込み中…</p>';return}
  const all=(TP[S.opp]||[]).map(x=>({...x,k:S.opp+'|'+x.w})),gs=['ガード後','近距離','中距離','遠距離','空中','起き上がり','攻め'].filter(g=>all.some(x=>x.g===g));
@@ -128,7 +132,7 @@ function drawT(){
  $('tl').innerHTML=L.map(x=>{const ok=okT.has(x.k);return`<article class="tip ${ok?'ok':''}"><span class="tag">${esc(x.g)}</span>${x.hot?`<span class="tag">${esc(S.opp)}専用</span>`:''}<h3>${esc(x.w)}</h3><div class="do">${x.do.map(d=>`<kbd>${esc(d[S.ctl==='m'?0:1])}</kbd>`).join('<span>→</span>')}</div><p>${esc(x.y)}</p><button data-tk="${esc(x.k)}">${ok?'まだ練習する':'できるようになった'}</button></article>`}).join('')}
 function drawN(){
  const mv=M.find(m=>m.id===S.link);
- $('link').innerHTML=mv?`<span class="tag">${esc(mv.n)}</span> <button type="button" id="ul">技の指定を外す</button>`:`<small>${esc(S.opp)}全体へのメモ。技を開いて「この技にメモ」を押すと技ごとに残せます。</small>`;
+ $('link').innerHTML=mv?`<span class="tag">${esc(mv.n)}</span> <button type="button" id="ul">技の指定を外す</button>`:`<small>${esc(S.opp)}へのメモ。</small>`;
  $('tags').innerHTML=T.map(t=>`<button type="button" data-g="${t}" aria-pressed="${t===S.tag}">${t}</button>`).join('');
  $('save').textContent=S.edit?'変更を保存':'メモを保存';
  const L=[...notes.entries()].filter(([,x])=>x.c===S.opp).sort((a,b)=>(a[1].ok?1:0)-(b[1].ok?1:0)||b[1].at-a[1].at);
@@ -138,6 +142,7 @@ function put(col,k,v){
  try{localStorage.setItem('sf6'+col,JSON.stringify([...mp]))}catch{$('msg').textContent=$('cnt').textContent='保存できませんでした。プライベートブラウズを切るか、空き容量を確認してください。';return false}
  if(col==='notes')notes=mp;else fixes=mp;return true}
 const setOpp=c=>{S.opp=c;$('opp').value=c;S.open=S.link=S.edit=null;fixing=false;keep();draw()};
+$('pt').addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)e.target.open?op.add(k):op.delete(k)},true);
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.t){S.tab=d.t;S.open=null;fixing=false;draw()}
@@ -170,7 +175,6 @@ $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
   localStorage.setItem('sf6notes',JSON.stringify([...a]));localStorage.setItem('sf6fixes',JSON.stringify([...b]));notes=a;fixes=b;draw();$('bm').textContent=n.length+'件のメモを読み込みました。'}
  catch{$('bm').textContent='読み込めませんでした。このアプリで書き出したファイルを選んでください。'}};
 $('opp').onchange=e=>setOpp(e.target.value);
-$('ctl').value=S.ctl;$('ctl').onchange=e=>{S.ctl=e.target.value;keep();draw()};
 $('q').oninput=$('kind').onchange=draw;
 draw();
 fetch('petit.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{PT=j;draw()}).catch(()=>{$('pt').innerHTML='<p>対策を読み込めませんでした。ページを開き直してください。</p>'});
