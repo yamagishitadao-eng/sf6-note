@@ -66,13 +66,15 @@ h2{font-size:17px;margin:16px 0 8px}.warn{color:var(--bad);font-size:14px;margin
 .gl{background:var(--soft);border-radius:10px;padding:12px 16px}.vd a{font-size:18px;min-height:60px}.tip h3{font-size:18px}.tip p{font-size:16px}</style><section id="tips"><div id="pt"></div><button id="more" aria-expanded="false">くわしい対策を開く</button><div id="dt" hidden><div class="chips" id="gs"></div><div id="tl"></div></div></section><div id="tools"><input id="q" type="search" placeholder="技名・コマンドで探す" aria-label="技を探す"><select id="kind" aria-label="技の種類"><option value="">すべて</option><option value="normal">通常・特殊技</option><option value="special">必殺技</option><option value="super">SA</option></select></div>
 <div id="info"><small id="cnt">フレームデータを読み込み中…</small></div><div id="list"></div>
 <style>
+#fab{position:fixed;inset-inline-end:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:3;width:auto;min-height:54px;padding:10px 20px;border-radius:27px;border:2px solid var(--bg);background:var(--head);color:#fff;font-size:17px;font-weight:700}
+footer{padding-bottom:96px!important}.sv{display:grid;grid-template-columns:1fr 1fr;gap:10px}#qk{width:min(560px,calc(100% - 24px));margin:12px auto auto;border:0;border-radius:14px;padding:16px;background:var(--bg);color:var(--ink)}#qk::backdrop{background:#0009}#qf{display:grid;gap:10px}#qf textarea{min-height:140px;resize:vertical}#toast{position:fixed;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom));margin:auto;width:fit-content;z-index:4;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 18px;font-weight:700}#toast:empty{display:none}
 #form{display:grid;gap:10px;padding:16px 0}#form textarea{min-height:96px;resize:vertical}
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:6px 13px}.chips button[aria-pressed=true]{background:var(--head);color:#fff;border-color:transparent}
 .nt{border-top:1px solid var(--line);padding:14px 0}.nt p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.nt.ok p{color:var(--mut)}
 footer{background:var(--soft);margin-top:36px;padding:22px 0 40px;font-size:14px}footer p{margin:0 0 10px}a{color:var(--num)}
 </style>
-<section id="notes" hidden><form id="form"><div id="link"></div><textarea id="txt" aria-label="対策メモ" placeholder="例:弱竜巻をガードしたら↓+強"></textarea><div class="chips" id="tags"></div><button class="pri" id="save">メモを保存</button><small id="msg" role="status"></small></form><div id="nl"></div><h2>バックアップ</h2><small>メモはこの端末のブラウザの中だけにあります。機種変更の前や、ときどき書き出してください。</small><div class="act"><button id="exp">書き出す</button><button id="impb">読み込む</button><input id="imp" type="file" accept=".json,application/json" hidden></div><small id="bm" role="status"></small></section>
-</main>
+<section id="notes" hidden><form id="form"><textarea id="txt" aria-label="メモ" placeholder="気づいたことを書く"></textarea><div class="sv"><select id="nc" aria-label="相手キャラ"></select><button class="pri" id="save">保存</button></div><small id="msg" role="status"></small></form><div id="nl"></div><h2>バックアップ</h2><small>メモはこの端末のブラウザの中だけにあります。機種変更の前や、ときどき書き出してください。</small><div class="act"><button id="exp">書き出す</button><button id="impb">読み込む</button><input id="imp" type="file" accept=".json,application/json" hidden></div><small id="bm" role="status"></small></section>
+</main><button id="fab" type="button">＋ メモ</button><dialog id="qk" aria-label="メモを書く"><form id="qf"><textarea id="qt" aria-label="メモ" placeholder="気づいたことを書く"></textarea><div class="sv"><select id="qc" aria-label="相手キャラ"></select><button class="pri" id="qs">保存</button></div><small id="qm" role="status"></small><button type="button" id="qx">とじる</button></form></dialog><div id="toast" role="status"></div>
 <footer><div class="w"><p>上の一言対策は、YouTubeの<a href="https://www.youtube.com/watch?v=AddR-lPIcdY">全32キャラぷちキャラ対策</a>(2026年12月20日)を中心に、JP向けに短く書き直したものです。豪鬼、ベガ、ルークの「もっと」は<a href="https://www.youtube.com/watch?v=BVcgLpB9Fg4">キャラ別の対策動画</a>などの文字起こしが元です。トレモ設定は、その対策を練習できるように組んだもので、動画の設定そのものではありません。足りない分は<a href="https://takukakugamer.com/sf6-kyarataisakusiyouyo/">かくぶろ</a>、<a href="https://acqua-souken.com/book/matchup/">あくあ総研</a>、<a href="https://note.com/ratagenki/n/n2005c867543f">平田ラタさんのnote</a>を参考にしました。</p><p>コンボは、YouTubeのRerindesuさんのYear4 JPコンボ動画(モダン)の字幕を元に書き直したものです。「約」のないダメージは、その動画の画面に出ていた数字です。「前からあるコンボ」は、<a href="https://www.youtube.com/watch?v=Lc1NGGRQTGw">りゅうせいさんのJPコンボ動画</a>と、<a href="https://www.sukoreru.com/sf6-modern-jp">モダンJPのまとめ(Year4版)</a>と<a href="https://kamigame.jp/streetfighter6/page/303760271556525911.html">神ゲー攻略</a>、<a href="https://takukakugamer.com/jp_combo/">かくぶろのJPコンボ</a>を元にしていて、ダメージは目安です。</p></div></footer>
 <script>
 {
@@ -112,7 +114,7 @@ function draw(){
  $('tabs').innerHTML=tb.map(([k,n])=>`<button role="tab" data-t="${k}" aria-selected="${k===S.tab}">${n}</button>`).join('');
  $('pins').innerHTML=S.pins.map(c=>`<button data-c="${esc(c)}" aria-pressed="${c===S.opp}">${esc(c)}</button>`).join('');$('pins').hidden=!S.pins.length;
  const pd=S.pins.includes(S.opp);$('pin').dataset.pin=pd?'0':'1';$('pin').textContent=pd?'固定中':'固定する';
- const n=S.tab==='n',t=!n;$('notes').hidden=!n;$('tips').hidden=!t;$('list').hidden=$('tools').hidden=$('info').hidden=n||t;
+ const n=S.tab==='n',t=!n;$('notes').hidden=!n;$('fab').hidden=n;$('tips').hidden=!t;$('list').hidden=$('tools').hidden=$('info').hidden=n||t;
  if(t)return drawT();
  if(n)return drawN();
  if(!M.length)return;
@@ -149,13 +151,15 @@ function drawT(){
  $('gs').innerHTML=['',...gs].map(g=>`<button data-gs="${g}" aria-pressed="${g===S.g}">${g||'すべて'}</button>`).join('');
  const L=all.filter(x=>!S.g||x.g===S.g).sort((a,b)=>okT.has(a.k)-okT.has(b.k));
  $('tl').innerHTML=L.map(x=>{const ok=okT.has(x.k);return`<article class="tip ${ok?'ok':''}"><span class="tag">${esc(x.g)}</span>${x.hot?`<span class="tag">${esc(S.opp)}専用</span>`:''}<h3>${esc(x.w)}</h3><div class="do"><div class="an">${x.do.map(d=>key(d[0])).join('<span class="nx">▸</span>')}</div></div><p>${esc(x.y)}</p><button data-tk="${esc(x.k)}">${ok?'まだ練習する':'できるようになった'}</button></article>`}).join('')}
+let ra=true,tm=0;
+const dt=t=>{const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()};
+const say=s=>{$('toast').textContent=s;clearTimeout(tm);tm=setTimeout(()=>$('toast').textContent='',1800)};
+const addN=(c,text)=>put('notes','n'+Date.now()+Math.random().toString(36).slice(2,6),{c,move:null,tag:'',text,ok:false,at:Date.now()});
+const optC=v=>`<option value="">相手なし</option>`+[...$('opp').options].map(o=>`<option${o.value===v?' selected':''}>${esc(o.value)}</option>`).join('');
 function drawN(){
- const mv=M.find(m=>m.id===S.link);
- $('link').innerHTML=mv?`<span class="tag">${esc(mv.n)}</span> <button type="button" id="ul">技の指定を外す</button>`:`<small>${esc(S.opp)}へのメモ。</small>`;
- $('tags').innerHTML=T.map(t=>`<button type="button" data-g="${t}" aria-pressed="${t===S.tag}">${t}</button>`).join('');
- $('save').textContent=S.edit?'変更を保存':'メモを保存';
- const L=[...notes.entries()].filter(([,x])=>x.c===S.opp).sort((a,b)=>(a[1].ok?1:0)-(b[1].ok?1:0)||b[1].at-a[1].at);
- $('nl').innerHTML=L.map(([i,x])=>{const w=M.find(m=>m.id===x.move);return`<div class="nt ${x.ok?'ok':''}"><span class="tag">${esc(x.tag)}</span>${w?`<span class="tag">${esc(w.n)}</span>`:''}${x.ok?'<span class="tag">覚えた</span>':''}<p>${esc(x.text)}</p><div class="act"><button data-ok="${esc(i)}">${x.ok?'練習中に戻す':'覚えた'}</button><button data-ed="${esc(i)}">編集</button><button data-del="${esc(i)}">${del===i?'もう一度押すと削除':'削除'}</button></div></div>`}).join('')||`<p>${esc(S.opp)}のメモはまだありません。負けた場面をひとつ書いておくと、次の対戦前に見返せます。</p>`}
+ $('nc').innerHTML=optC(S.edit?notes.get(S.edit)?.c:S.opp);$('save').textContent=S.edit?'変更を保存':'保存';
+ const A=[...notes.entries()].sort((a,b)=>b[1].at-a[1].at),L=ra?A:A.filter(([,x])=>x.c===S.opp);
+ $('nl').innerHTML=(A.length?`<div class="sw"><button data-ra="1" aria-pressed="${ra}">全部</button><button data-ra="0" aria-pressed="${!ra}">${esc(S.opp)}だけ</button></div>`:'')+(L.map(([i,x])=>{const w=M.find(m=>m.id===x.move);return `<div class="nt"><span class="tag">${dt(x.at)}</span>${[x.c,w?.n,...(x.w||[])].filter(Boolean).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}<p>${esc([x.text,x.next].filter(Boolean).join('\n'))}</p><div class="act"><button data-ed="${esc(i)}">編集</button><button data-del="${esc(i)}">${del===i?'もう一度押すと削除':'削除'}</button></div></div>`}).join('')||`<p>${A.length?esc(S.opp)+'のメモはまだありません。':'まだメモはありません。'}</p>`)}
 function put(col,k,v){
  const mp=new Map(col==='notes'?notes:fixes);v?mp.set(k,v):mp.delete(k);
  try{localStorage.setItem('sf6'+col,JSON.stringify([...mp]))}catch{$('msg').textContent=$('cnt').textContent='保存できませんでした。プライベートブラウズを切るか、空き容量を確認してください。';return false}
@@ -181,14 +185,21 @@ document.addEventListener('click',async e=>{
  else if(d.fr){if(!fixes.has(d.fr)||await put('fixes',d.fr,null)){fixing=false;draw()}}
  else if(b.id==='ul'){S.link=null;draw()}
  else if(d.g){S.tag=d.g;draw()}
+ else if(d.ra){ra=d.ra==='1';draw()}
  else if(d.ok){const x=notes.get(d.ok);await put('notes',d.ok,{...x,ok:!x.ok})&&draw()}
- else if(d.ed){const x=notes.get(d.ed);S.edit=d.ed;S.link=x.move;S.tag=x.tag;$('txt').value=x.text;draw();$('txt').focus()}
+ else if(d.ed){const x=notes.get(d.ed);S.edit=d.ed;$('txt').value=[x.text,x.next].filter(Boolean).join('\n');draw();scrollTo(0,document.querySelector('header').offsetHeight);$('txt').focus()}
  else if(d.del){if(del!==d.del){del=d.del;draw()}else{const i=del;del=null;if(await put('notes',i,null)&&S.edit===i)S.edit=null;draw()}}
 });
-$('form').addEventListener('submit',async e=>{e.preventDefault();const text=$('txt').value.trim();if(!text){$('msg').textContent='メモの内容を書いてください。';return}
- const old=S.edit&&notes.get(S.edit),id=S.edit||'n'+Date.now()+Math.random().toString(36).slice(2,6);$('save').disabled=true;
- if(await put('notes',id,{c:S.opp,move:S.link||null,tag:S.tag,text,ok:old?.ok||false,at:old?.at||Date.now()})){$('txt').value='';S.link=S.edit=null;$('msg').textContent='保存しました。';draw()}
+$('form').addEventListener('submit',async e=>{e.preventDefault();const text=$('txt').value.trim();if(!text){$('txt').focus();return}
+ const o=S.edit&&notes.get(S.edit),c=$('nc').value;$('save').disabled=true;
+ if(o?await put('notes',S.edit,{...o,c,text,next:''}):await addN(c,text)){$('txt').value='';S.edit=null;$('msg').textContent='';draw();say('保存しました')}
  $('save').disabled=false});
+$('fab').onclick=()=>{$('qc').innerHTML=optC(S.opp);$('qt').value=ls.get('sf6draft')||'';$('qm').textContent='';$('qk').showModal();$('qt').focus()};
+$('qx').onclick=()=>$('qk').close();
+$('qk').onclick=e=>{if(e.target===$('qk'))$('qk').close()};
+$('qt').oninput=()=>ls.set('sf6draft',$('qt').value);
+$('qf').addEventListener('submit',async e=>{e.preventDefault();const text=$('qt').value.trim();if(!text){$('qt').focus();return}
+ $('qs').disabled=true;if(await addN($('qc').value,text)){$('qt').value='';ls.set('sf6draft','');$('qk').close();draw();say('保存しました')}else $('qm').textContent=$('msg').textContent;$('qs').disabled=false});
 $('exp').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({app:'sf6note',notes:[...notes],fixes:[...fixes]})],{type:'application/json'}));a.href=u;a.download='sf6-memo.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),9999)};
 $('impb').onclick=()=>$('imp').click();
 $('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
